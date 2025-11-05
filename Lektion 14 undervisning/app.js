@@ -16,13 +16,14 @@ app.use(bodyParser.urlencoded({extended: true}))
 app.use(bodyParser.json())
 app.use('/cars',carsRouter)
 
-app.get('/', (request,response)=>{
+app.get('/', (request,response) => {
     response.redirect('/home.html')
 })
 
-app.use((request,response,next) =>{
+/*app.use((request,response,next) =>{
     response.status(404).send('404')
 })
+*/
 
 app.listen(8080,(error) =>{
     console.log("Let'se goo")

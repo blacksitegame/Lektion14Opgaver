@@ -4,6 +4,10 @@ const router = express.Router()
 let audiModels = ['TT','A1','A2','A3','A4','A6','A8'];
 
 router.get('/',(request,response) =>{
+    response.render('index',{title: 'Velkommen til min blog', models: audiModels})
+})
+
+router.get('/api/brands',(request,response) =>{ 
     response.json({brands:['BMW','Mercedes-Benz','AUDI','Porsche','VW']})
 })
 
@@ -22,7 +26,7 @@ router.get('/:brand/models',(request,response) =>{
 router.post('/addmodel',(request,response) =>{
     const newModel = request.body.carmodel
     audiModels.push(newModel)
-    response.send(`Tak for det. Der er oprettet en ${newModel} model`)
+    response.render('index',{title: 'Velkommen til min blog', models: audiModels})
 })
 
 export default router
